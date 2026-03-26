@@ -1,0 +1,508 @@
+/* ===== 基本設定 ===== */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-primary: #0a0a1a;
+  --bg-secondary: #12122a;
+  --bg-card: rgba(25, 25, 60, 0.85);
+  --accent: #a78bfa;
+  --accent-glow: rgba(167, 139, 250, 0.4);
+  --accent-secondary: #7c3aed;
+  --gold: #fbbf24;
+  --gold-glow: rgba(251, 191, 36, 0.3);
+  --text-primary: #e8e8f0;
+  --text-secondary: #a0a0c0;
+  --text-dim: #6b6b90;
+  --border: rgba(167, 139, 250, 0.15);
+  --radius: 16px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Noto Sans TC', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ===== 背景星空 ===== */
+#starfield {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ===== 主容器 ===== */
+.container {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== 首頁區域 ===== */
+.hero {
+  text-align: center;
+  padding: 2.5rem 0 1.5rem;
+}
+
+.hero-icon {
+  font-size: 4rem;
+  margin-bottom: 0.75rem;
+  display: inline-block;
+  animation: floatIcon 3s ease-in-out infinite;
+}
+
+@keyframes floatIcon {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+.hero h1 {
+  font-size: 2.2rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--gold) 50%, var(--accent) 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s ease-in-out infinite;
+  margin-bottom: 0.75rem;
+  letter-spacing: 2px;
+}
+
+@keyframes shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.hero p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+/* ===== 占卜操作區 ===== */
+.divination-area {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.category-selector {
+  margin-bottom: 1.5rem;
+}
+
+.category-selector label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.6rem;
+  letter-spacing: 1px;
+}
+
+.category-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.pill {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(167, 139, 250, 0.08);
+}
+
+.pill.active {
+  border-color: var(--accent);
+  background: rgba(167, 139, 250, 0.15);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* ===== 主要占卜按鈕 ===== */
+.divine-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 2.5rem;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent-secondary), var(--accent));
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: var(--transition);
+  letter-spacing: 2px;
+  overflow: hidden;
+  box-shadow: 0 4px 30px var(--accent-glow);
+}
+
+.divine-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 30%, rgba(255,255,255,0.15) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.divine-btn:hover::before {
+  transform: translateX(100%);
+}
+
+.divine-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 40px var(--accent-glow);
+}
+
+.divine-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.divine-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ===== 占卜動畫 ===== */
+.divining-animation {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.divining-animation.active {
+  display: flex;
+}
+
+.crystal-ball {
+  width: 100px;
+  height: 100px;
+  position: relative;
+}
+
+.divining-text {
+  color: var(--accent);
+  font-size: 1rem;
+  letter-spacing: 3px;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* ===== 結果區 ===== */
+.result-section {
+  display: none;
+  margin-top: 2rem;
+  animation: fadeSlideUp 0.6s ease forwards;
+}
+
+.result-section.active {
+  display: block;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.result-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem 1.5rem;
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+}
+
+.result-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-secondary), var(--accent), var(--gold));
+}
+
+.result-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.result-emoji {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.result-title {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+
+.result-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 0.35rem;
+}
+
+/* ===== 運勢分析項目 ===== */
+.fortune-aspects {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.aspect {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.aspect-icon {
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  width: 2.2rem;
+  height: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgba(167, 139, 250, 0.08);
+}
+
+.aspect-content {
+  flex: 1;
+}
+
+.aspect-label {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+  margin-bottom: 0.2rem;
+  text-transform: uppercase;
+}
+
+.aspect-text {
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+/* ===== 星等評分 ===== */
+.aspect-stars {
+  display: flex;
+  gap: 2px;
+  margin-top: 0.2rem;
+}
+
+.star {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.star.filled {
+  color: var(--gold);
+}
+
+/* ===== 結語 ===== */
+.result-footer {
+  text-align: center;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.result-quote {
+  font-size: 1rem;
+  color: var(--accent);
+  font-weight: 500;
+  line-height: 1.7;
+  font-style: italic;
+}
+
+.result-quote::before {
+  content: '✦ ';
+}
+
+.result-quote::after {
+  content: ' ✦';
+}
+
+/* ===== 再占卜按鈕 ===== */
+.retry-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: var(--transition);
+  letter-spacing: 1px;
+}
+
+.retry-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(167, 139, 250, 0.05);
+}
+
+.retry-area {
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+/* ===== 頁尾 ===== */
+.footer {
+  text-align: center;
+  margin-top: 3rem;
+  padding: 1.5rem 0;
+  color: var(--text-dim);
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+}
+
+/* ===== 響應式 ===== */
+@media (max-width: 480px) {
+  .container {
+    padding: 1.5rem 1rem 2.5rem;
+  }
+
+  .hero h1 {
+    font-size: 1.75rem;
+  }
+
+  .hero p {
+    font-size: 0.88rem;
+  }
+
+  .divine-btn {
+    padding: 0.85rem 2rem;
+    font-size: 1.05rem;
+  }
+
+  .result-card {
+    padding: 1.5rem 1.15rem;
+  }
+
+  .result-title {
+    font-size: 1.3rem;
+  }
+}
+
+/* ===== 占卜歷史 ===== */
+.history-section {
+  margin-top: 2.5rem;
+  display: none;
+}
+
+.history-section.active {
+  display: block;
+}
+
+.history-title {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  background: rgba(25, 25, 60, 0.5);
+  border: 1px solid rgba(167, 139, 250, 0.08);
+  border-radius: 12px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  transition: var(--transition);
+}
+
+.history-item:hover {
+  border-color: var(--border);
+}
+
+.history-item .h-emoji {
+  font-size: 1.2rem;
+}
+
+.history-item .h-name {
+  flex: 1;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.history-item .h-category {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}

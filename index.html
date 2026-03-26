@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✨ 神秘運勢占卜 ─ 探索你的命運</title>
+  <meta name="description" content="好玩的線上運勢占卜，查看你的事業、學業、愛情、財運分析！" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 星空背景 Canvas -->
+  <canvas id="starfield"></canvas>
+
+  <div class="container">
+
+    <!-- ===== 首頁區域 ===== -->
+    <header class="hero">
+      <span class="hero-icon">🔮</span>
+      <h1>神秘運勢占卜</h1>
+      <p>選擇你想了解的運勢方向，<br />點擊占卜按鈕，揭開命運的面紗 ✨</p>
+    </header>
+
+    <!-- ===== 占卜操作區 ===== -->
+    <section class="divination-area">
+
+      <!-- 類別選擇 -->
+      <div class="category-selector">
+        <label>🎯 選擇占卜方向</label>
+        <div class="category-pills" id="categoryPills"></div>
+      </div>
+
+      <!-- 占卜按鈕 -->
+      <button class="divine-btn" id="divineBtn">
+        🔮 開始占卜
+      </button>
+
+      <!-- 占卜動畫 -->
+      <div class="divining-animation" id="diviningAnimation">
+        <div class="crystal-ball">
+          <canvas id="crystalBallCanvas" width="100" height="100"></canvas>
+        </div>
+        <span class="divining-text">占卜中…</span>
+      </div>
+
+    </section>
+
+    <!-- ===== 結果區 ===== -->
+    <section class="result-section" id="resultSection">
+      <div class="result-card">
+
+        <!-- 結果標題 -->
+        <div class="result-header">
+          <span class="result-emoji" id="resultEmoji"></span>
+          <h2 class="result-title" id="resultTitle"></h2>
+          <p class="result-subtitle" id="resultSubtitle"></p>
+        </div>
+
+        <!-- 運勢分析 -->
+        <div class="fortune-aspects" id="fortuneAspects"></div>
+
+        <!-- 結語 -->
+        <div class="result-footer">
+          <p class="result-quote" id="resultQuote"></p>
+        </div>
+
+      </div>
+
+      <!-- 再占卜 -->
+      <div class="retry-area">
+        <button class="retry-btn" id="retryBtn">🔄 再占卜一次</button>
+      </div>
+    </section>
+
+    <!-- ===== 歷史紀錄 ===== -->
+    <section class="history-section" id="historySection">
+      <h3 class="history-title">📜 占卜紀錄</h3>
+      <div class="history-list" id="historyList"></div>
+    </section>
+
+    <!-- ===== 頁尾 ===== -->
+    <footer class="footer">
+      ✨ 純屬娛樂，請勿迷信 ✨
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
